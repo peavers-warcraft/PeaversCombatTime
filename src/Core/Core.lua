@@ -47,8 +47,9 @@ local function Where()
     local name, instanceType, difficultyID = GetInstanceInfo()
 
     if instanceType and instanceType ~= "none" and name and name ~= "" then
-        if difficultyID == 8 and C_ChallengeMode and C_ChallengeMode.GetActiveKeystoneInfo then
-            local level = C_ChallengeMode.GetActiveKeystoneInfo()
+        local challenge = _G.C_ChallengeMode
+        if difficultyID == 8 and challenge and challenge.GetActiveKeystoneInfo then
+            local level = challenge.GetActiveKeystoneInfo()
             if type(level) == "number" and level > 0 then
                 return name .. " +" .. level, true
             end
